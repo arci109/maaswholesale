@@ -1,0 +1,171 @@
+<%- include('partials/header') %>
+
+<%- include('partials/banner', { h: "Contact MAAS Wholesale", p: "Reach our sales and orders team directly by phone, WhatsApp, or email, or visit our Doha office and Birkat Al Awamer warehouse." }) %>
+
+<section class="reveal-on-scroll mx-auto max-w-7xl px-4 py-16 space-y-8">
+  <% if (product) { %>
+  <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-300 bg-[#F0FDF4] p-6 shadow-sm">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Product Inquiry</p>
+      <p class="mt-1 text-lg font-bold text-slate-900"><%= product %></p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="https://wa.me/<%= site.whatsappRaw %>?text=<%= encodeURIComponent('Hello MAAS, I would like a quote for ' + product + '.') %>" target="_blank" rel="noopener noreferrer" class="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#20bd5a] transition-all">
+        <span>Ask on WhatsApp</span>
+      </a>
+      <a href="mailto:<%= site.email %>?subject=<%= encodeURIComponent('Wholesale Quote Request: ' + product) %>&body=<%= encodeURIComponent('Hello MAAS Wholesale,\n\nPlease provide wholesale pricing and availability for: ' + product + '\n') %>" class="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700 transition-all">
+        <span>Inquire via Email</span>
+      </a>
+    </div>
+  </div>
+  <% } %>
+
+  <div class="grid gap-8 lg:grid-cols-12">
+    <!-- Direct Contact & Socials -->
+    <div class="lg:col-span-5">
+      <div class="h-full rounded-2xl bg-emerald-900 p-8 text-white shadow-lg flex flex-col justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold">Talk to us directly</h2>
+          <ul class="mt-6 space-y-4 text-sm">
+            <li class="border-b border-emerald-800/70 pb-3">
+              <span class="text-emerald-300 text-xs font-semibold uppercase tracking-wider">Customer support and orders</span><br>
+              <a class="mt-1 inline-block text-xl font-bold underline hover:text-lime-300 transition-colors" href="tel:+<%= site.ordersRaw %>"><%= site.orders %></a>
+            </li>
+            <li class="border-b border-emerald-800/70 pb-3">
+              <span class="text-emerald-300 text-xs font-semibold uppercase tracking-wider">WhatsApp</span><br>
+              <a class="mt-1 inline-block text-xl font-bold text-emerald-300 underline hover:text-white transition-colors" href="<%= site.socials.whatsapp %>" target="_blank" rel="noopener noreferrer"><%= site.whatsapp %></a>
+            </li>
+            <li class="border-b border-emerald-800/70 pb-3">
+              <span class="text-emerald-300 text-xs font-semibold uppercase tracking-wider">Office</span><br>
+              <a class="mt-1 inline-block text-xl font-bold underline hover:text-lime-300 transition-colors" href="tel:+<%= site.telRaw %>"><%= site.tel %></a>
+            </li>
+            <li>
+              <span class="text-emerald-300 text-xs font-semibold uppercase tracking-wider">Email</span><br>
+              <a class="mt-1 inline-block text-lg font-bold underline hover:text-lime-300 transition-colors" href="mailto:<%= site.email %>"><%= site.email %></a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-8 border-t border-emerald-800 pt-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-300">Connect with MAAS Wholesale</h3>
+          <div class="mt-3 flex flex-wrap gap-2.5">
+            <a href="<%= site.socials.instagram %>" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-100 shadow-sm transition-all hover:scale-110 hover:bg-[#E1306C] hover:text-white" aria-label="Instagram" title="Instagram">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="<%= site.socials.facebook %>" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-100 shadow-sm transition-all hover:scale-110 hover:bg-[#1877F2] hover:text-white" aria-label="Facebook" title="Facebook">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="<%= site.socials.whatsapp %>" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-100 shadow-sm transition-all hover:scale-110 hover:bg-[#25D366] hover:text-white" aria-label="WhatsApp" title="WhatsApp">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.78 14.15c-.24.68-1.39 1.3-1.92 1.37-.5.07-1.14.1-3.32-.8-2.62-1.08-4.29-3.77-4.42-3.95-.13-.18-1.07-1.42-1.07-2.71 0-1.29.67-1.93.91-2.18.24-.26.53-.32.71-.32.18 0 .36 0 .52.01.17.01.4.06.62.53.24.52.82 2 .89 2.15.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.46.54-.15.15-.31.31-.13.62.18.31.8 1.32 1.72 2.14 1.18 1.05 2.17 1.38 2.48 1.53.31.15.49.13.67-.08.18-.21.78-.91.99-1.22.21-.31.42-.26.71-.15.29.11 1.83.86 2.14 1.02.31.16.52.24.6.37.08.13.08.76-.16 1.44z"/></svg>
+            </a>
+            <a href="<%= site.socials.tiktok %>" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-100 shadow-sm transition-all hover:scale-110 hover:bg-black hover:text-white" aria-label="TikTok" title="TikTok">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-1.01v8.83c0 2.23-.84 4.45-2.4 6.04-1.74 1.77-4.25 2.67-6.75 2.4-2.58-.28-4.9-1.79-6.24-4.01-1.34-2.22-1.47-5.06-.35-7.39 1.12-2.33 3.42-3.96 5.99-4.22.68-.07 1.37-.04 2.05.08v4.14c-.45-.14-.93-.19-1.4-.15-1.18.09-2.31.78-2.89 1.82-.58 1.04-.54 2.37.09 3.37.63 1 1.75 1.61 2.92 1.55 1.17-.06 2.22-.76 2.69-1.83.22-.5.33-1.05.33-1.6V.02z"/></svg>
+            </a>
+            <a href="<%= site.socials.snapchat %>" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-100 shadow-sm transition-all hover:scale-110 hover:bg-[#FFFC00] hover:text-black" aria-label="Snapchat" title="Snapchat">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg>
+            </a>
+            <a href="<%= site.socials.x %>" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-100 shadow-sm transition-all hover:scale-110 hover:bg-black hover:text-white" aria-label="X (Twitter)" title="X (Twitter)">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="<%= site.socials.google %>" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-100 shadow-sm transition-all hover:scale-110 hover:bg-[#4285F4] hover:text-white" aria-label="Google Page & Reviews" title="Google Reviews">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+            </a>
+          </div>
+
+          <a href="<%= site.socials.google %>" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-emerald-800 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700">
+            <svg class="h-4 w-4 fill-current text-yellow-400" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            Review us on Google Page
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Addresses, Operating Hours & Interactive Map -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="grid gap-6 sm:grid-cols-2 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-7">
+        <!-- Head Office -->
+        <div>
+          <div class="flex items-center gap-2 text-emerald-800">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+            <h2 class="font-bold text-slate-900 text-base">Office Address</h2>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-slate-800 font-medium"><%= site.officeAddress %></p>
+          <div class="mt-2">
+            <a href="<%= site.officeMapUrl %>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:text-emerald-900 hover:underline">
+              <svg class="h-3.5 w-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Open Office in Google Maps &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Central Warehouse -->
+        <div>
+          <div class="flex items-center gap-2 text-emerald-800">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+            <h2 class="font-bold text-slate-900 text-base">Warehouse Address</h2>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-slate-800 font-medium"><%= site.warehouseAddress %></p>
+          <div class="mt-2">
+            <a href="<%= site.warehouseMapUrl %>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:text-emerald-900 hover:underline">
+              <svg class="h-3.5 w-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Open Warehouse in Google Maps &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Operating Hours -->
+        <div class="sm:col-span-2 border-t border-slate-200/80 pt-5">
+          <h2 class="font-bold text-slate-900 text-base">Operating hours</h2>
+          <p class="mt-1.5 text-sm text-slate-800 font-medium"><%= site.hours %></p>
+        </div>
+      </div>
+
+      <!-- Google Map Embed with Office & Warehouse Tabs -->
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex border-b border-slate-200 bg-slate-50 text-xs font-bold">
+          <button type="button" id="tabOfficeMap" onclick="switchContactMap('office')"
+            class="flex-1 py-2.5 px-3 text-center border-b-2 border-emerald-700 bg-white text-emerald-800 transition-colors">
+            <span>Office Map</span>
+          </button>
+          <button type="button" id="tabWarehouseMap" onclick="switchContactMap('warehouse')"
+            class="flex-1 py-2.5 px-3 text-center text-slate-500 hover:text-slate-800 transition-colors">
+            <span>Warehouse Map</span>
+          </button>
+        </div>
+        <iframe id="contactMapFrame" title="Map of MAAS Wholesale Office, Doha, Qatar" class="h-72 w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=25.2143154,51.4266472+(MAAS+Wholesale+Office)&hl=en&z=16&output=embed"></iframe>
+      </div>
+      <script>
+        function switchContactMap(loc) {
+          var frame = document.getElementById('contactMapFrame');
+          var tOff = document.getElementById('tabOfficeMap');
+          var tWh = document.getElementById('tabWarehouseMap');
+          if (!frame || !tOff || !tWh) return;
+          if (loc === 'office') {
+            frame.src = 'https://maps.google.com/maps?q=25.2143154,51.4266472+(MAAS+Wholesale+Office)&hl=en&z=16&output=embed';
+            frame.title = 'Map of MAAS Wholesale Office, Doha, Qatar';
+            tOff.className = 'flex-1 py-2.5 px-3 text-center border-b-2 border-emerald-700 bg-white text-emerald-800 transition-colors';
+            tWh.className = 'flex-1 py-2.5 px-3 text-center text-slate-500 hover:text-slate-800 transition-colors';
+          } else {
+            frame.src = 'https://maps.google.com/maps?q=25.0873624,51.4577116+(MAAS+Wholesale+Warehouse)&hl=en&z=16&output=embed';
+            frame.title = 'Map of MAAS Wholesale Warehouse, Birkat Al Awamer, Qatar';
+            tWh.className = 'flex-1 py-2.5 px-3 text-center border-b-2 border-emerald-700 bg-white text-emerald-800 transition-colors';
+            tOff.className = 'flex-1 py-2.5 px-3 text-center text-slate-500 hover:text-slate-800 transition-colors';
+          }
+        }
+      </script>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

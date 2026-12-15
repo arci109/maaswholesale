@@ -1,0 +1,19 @@
+{
+  "name": "maas-wholesale",
+  "version": "1.0.0",
+  "description": "MAAS Wholesale Qatar - B2B food distribution website",
+  "main": "server.js",
+  "scripts": {
+    "build": "node -e \"console.log('MAAS Wholesale build ready')\"",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "dotenv": "^18.0.4",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}

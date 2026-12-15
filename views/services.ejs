@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+
+<%- include('partials/banner', { h: "Wholesale services for every commercial kitchen and retail shelf.", p: "For more than 24 years, MAAS has reliably supplied high-volume food service operations with scheduled refrigerated truck deliveries or direct pickup from our central facility." }) %>
+
+<%
+const services = [
+  ['Wholesale Food Supply & Global Importation', 'Meat, seafood, dairy, fresh produce, bakery and dry foodstuffs imported from over 25 countries and delivered nationwide across Qatar.', { img: '/images/site/wholesale-supply-hq.jpg?t=1730646000', alt: 'Premium wholesale food supply including meats, seafood, fresh produce and dry goods' }],
+  ['In-House Cold Storage & Cold Chain Management', 'Independent operational facilities featuring expansive dry storage alongside industrial chillers and deep-freezers with continuous temperature integrity.', { img: '/images/site/cold-storage-hq.jpg?t=1730646000', alt: 'State-of-the-art cold storage facility and industrial chillers at MAAS' }],
+  ['Retail Distribution & Supermarket Outreach', 'Accomplished sales and marketing team providing deep market inclusion and powerful brand visibility across hypermarkets, supermarkets, and self-service stores.', { img: '/images/site/supermarket-retail-hq.jpg?t=1730646000', alt: 'Retail distribution and supermarket shelf placement across Qatar' }],
+  ['Food Service, Hospitality & Fleet Supply', 'Trusted supply partner to 5-star hotels, restaurants, cafes, catering companies, bakeries, food trucks, home kitchens, airlines, and naval fleets in the region.', { img: '/images/site/hospitality-supply-hq.jpg?t=1730646000', alt: 'Wholesale food service partner for hotels, restaurants, and catering operations' }],
+  ['Digital Logistics & Instant Invoicing', 'Multi-temperature delivery fleet equipped with onboard handheld computers for faster check-in, instant order accountability, and immediate digital invoicing.', { img: '/images/site/truck-dock.jpg', alt: 'MAAS delivery vehicle at loading dock' }],
+  ['Quality Assurance & HACCP Food Safety', 'Full compliance with HACCP-based Food Safety Management Systems, customer and in-house requirements, and Qatar local health regulations.', { img: '/images/site/haccp-inspection-hq.jpg?t=1730646000', alt: 'Rigorous HACCP food safety and quality inspection' }]
+];
+%>
+<section class="reveal-on-scroll mx-auto max-w-7xl px-4 py-20">
+  <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <% services.forEach(([t, d, m]) => { %>
+    <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-400 hover:shadow-xl">
+      <div class="overflow-hidden">
+        <img src="<%= m.img %>" alt="<%= m.alt %>" loading="lazy" class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105">
+      </div>
+      <div class="flex flex-1 flex-col p-7">
+        <span class="self-start rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">Commercial Service</span>
+        <h2 class="mt-3 text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors"><%= t %></h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600"><%= d %></p>
+        <div class="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-700">
+          <a href="/contact" class="inline-flex items-center gap-1.5 hover:underline">
+            <span>Inquire for Contract</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="reveal-on-scroll rings bg-emerald-950 py-16 text-white">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-4">
+    <div class="max-w-xl">
+      <span class="inline-block rounded-full bg-emerald-800/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-lime-400">Customized Quotes</span>
+      <h2 class="mt-2 text-2xl sm:text-3xl font-bold">Tell us what you need to stock</h2>
+      <p class="mt-3 text-sm sm:text-base leading-relaxed text-emerald-100">Share your product lines, expected weekly volumes, and delivery locations across Qatar. Our commercial sales representatives will provide an itemized quote with volume pricing.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <a href="/contact" class="btn-shimmer rounded-xl bg-lime-400 px-7 py-3.5 font-bold text-emerald-950 shadow-lg hover:bg-lime-300 active:scale-95">Request a Quote</a>
+      <a href="<%= site.socials.whatsapp %>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-emerald-900/60 px-5 py-3.5 font-bold text-white hover:bg-emerald-900">
+        <span>Quick WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+

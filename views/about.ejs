@@ -1,0 +1,70 @@
+<%- include('partials/header') %>
+
+<%- include('partials/banner', { h: "Pioneering the wholesale space, committed to your growth.", p: "MAAS Wholesale Trading was established in 2001 and distributes internationally recognised brands across Qatar through its own storage, sales force and delivery network." }) %>
+
+<section class="reveal-on-scroll mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 lg:grid-cols-2">
+  <div class="space-y-5 leading-relaxed text-slate-700">
+    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Company Overview</span>
+    <h2 class="bar text-3xl font-bold text-slate-900 md:text-4xl">Two decades of distribution excellence in Qatar</h2>
+    <p class="pt-2">MAAS operates with independent storage and modern operational facilities, an experienced in-house sales force, an extensive refrigerated fleet of vehicles, and a specialized commercial marketing team dedicated to branded items in both modern retail and traditional food trade.</p>
+    <p>We import high-demand wholesale goods from over 25 countries worldwide and proudly represent 50 international and private brands in Qatar. Our comprehensive distribution network covers every municipality in Qatar, reliably supplying more than 2,000 commercial clients.</p>
+    <p>Our product portfolio ranges from bulk basmati rice, specialty grains, flour, and edible oils to sauces, dairy, dry foodstuff, commercial cleaning detergents, and single-use disposables.</p>
+  </div>
+  <div class="overflow-hidden rounded-2xl shadow-xl border border-slate-100">
+    <img src="/images/site/cold-storage-hq.jpg?v=2" alt="State-of-the-art cold storage and warehousing facility" loading="lazy" class="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105">
+  </div>
+</section>
+
+<section class="reveal-on-scroll bg-[#F8FAFC] py-20 border-y border-slate-200/80">
+  <div class="mx-auto grid max-w-7xl items-stretch gap-8 px-4 lg:grid-cols-5">
+    <div class="overflow-hidden rounded-2xl shadow-md lg:col-span-2">
+      <img src="/images/site/hospitality-supply-hq.jpg?v=2" alt="Hospitality and commercial food service supply" loading="lazy" class="h-64 w-full object-cover lg:h-full transition-transform duration-500 hover:scale-105">
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 shadow-sm lg:col-span-3">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Client Sectors</span>
+      <h2 class="bar mt-1 text-2xl sm:text-3xl font-bold text-slate-900">Whom we serve</h2>
+      <p class="mt-4 text-slate-600">A dedicated commercial team covers the food service sector, institutional kitchens, and retail distribution across Qatar.</p>
+      <ul class="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-sm font-semibold text-slate-800">
+        <% ['5-Star Hotels & Resorts', 'Restaurants & Fine Dining', "Cafes & Eateries", 'Catering Companies', 'Commercial Bakeries', 'Food Trucks', 'Home Kitchens', 'Airlines & Marine Ships', 'Government & Private Institutions', "QSR Chains", 'Naval Fleets in the Region', 'Hypermarkets & Supermarkets'].forEach(s => { %>
+        <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-800" aria-hidden="true">&#10003;</span><span><%= s %></span></li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="reveal-on-scroll mx-auto max-w-7xl space-y-16 px-4 py-20">
+  <% [['Quality control & compliance', '/images/site/haccp-inspection-hq.jpg?v=2', 'HACCP food safety specialist conducting quality inspection', 'Consumer safety and product hygiene is always our topmost priority.', 'We operate strict HACCP-based food safety management systems and adhere strictly to international hygiene control regulations. Our dedicated Quality Assurance team maintains verification programs that meet and exceed rigorous customer requirements, from overseas supplier origin right to your kitchen.'],
+      ['Cold chain and warehousing', '/images/site/cold-storage-hq.jpg?v=2', 'Industrial chillers and cold storage racking at MAAS', '', 'Our central storage infrastructure includes multi-zone ambient warehousing together with industrial in-house chillers and deep-freeze facilities. An advanced temperature integrity protocol guarantees uninterrupted cold-chain preservation throughout intake, staging, and final transit.'],
+      ['Supply chain reliability & fleet', '/images/truck-lead-hq.jpg?v=6', 'MAAS delivery truck at the loading dock', '', 'Our delivery fleet operates on integrated mobile computers for streamlined dock check-in, real-time order tracking, instantaneous digital invoicing, and immediate audit documentation. We continually optimize logistics routes to provide predictable, punctual delivery across Qatar.']].forEach(([t, img, alt, quote, d], i) => { %>
+  <div class="grid items-center gap-10 lg:grid-cols-12">
+    <div class="overflow-hidden rounded-2xl shadow-lg border border-slate-100 lg:col-span-5 <%= i % 2 ? 'lg:order-2' : '' %>">
+      <img src="<%= img %>" alt="<%= alt %>" loading="lazy" class="h-80 w-full object-cover transition-transform duration-500 hover:scale-105">
+    </div>
+    <div class="lg:col-span-7">
+      <h2 class="bar text-2xl sm:text-3xl font-bold text-slate-900"><%= t %></h2>
+      <% if (quote) { %><p class="mt-4 text-base font-medium italic text-emerald-800"><%= quote %></p><% } %>
+      <p class="<%= quote ? 'mt-3' : 'mt-5' %> max-w-2xl leading-relaxed text-slate-700"><%= d %></p>
+    </div>
+  </div>
+  <% }) %>
+</section>
+
+<section class="reveal-on-scroll bg-[#F8FAFC] py-20 border-t border-slate-200/80">
+  <div class="mx-auto max-w-7xl px-4">
+    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Brands</span>
+    <h2 class="bar mt-1 text-3xl font-bold md:text-4xl">Our distributed brand portfolio</h2>
+    <p class="mt-4 max-w-2xl text-slate-600">Exclusive private labels packed for MAAS, alongside recognized international consumer packaged goods.</p>
+    <div class="mt-10"><%- include('partials/brands') %></div>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href="/contact" class="btn-shimmer rounded-xl bg-emerald-700 px-7 py-3 font-bold text-white shadow-md hover:bg-emerald-800">Talk to our sales team</a>
+      <a href="/MAAS-Catalogue.pdf" download="MAAS-Catalogue.pdf" target="_blank" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 hover:bg-slate-50">
+        <svg class="h-4 w-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v11m0 0l-3.5-3.5m3.5 3.5l3.5-3.5"/></svg>
+        <span>Download Full Catalogue (PDF)</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+

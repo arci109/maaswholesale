@@ -1,0 +1,284 @@
+<%- include('partials/header') %>
+
+<%- include('partials/banner', { h: "Product catalogue", p: "Every item in the MAAS catalogue with its wholesale pack size. Open a product for details or add it to a quote request." }) %>
+
+<section class="mx-auto max-w-7xl px-4 py-8 sm:py-10">
+  <!-- Sticky Search & Filter Toolbar -->
+  <div class="sticky top-16 sm:top-20 z-30 -mx-4 border-b border-slate-200/80 bg-white/95 px-4 pb-3.5 pt-2.5 backdrop-blur shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- Search Input -->
+      <div class="flex-1 min-w-[200px] md:max-w-md">
+        <label for="q" class="sr-only">Search products</label>
+        <div class="relative">
+          <input id="q" type="search" placeholder="Search by product, brand or pack size" class="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 py-2.5 sm:py-3 text-slate-900 placeholder-slate-600 focus:border-emerald-700 focus:outline-none focus:ring-1 focus:ring-emerald-700 text-sm sm:text-base">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <!-- Filter Button -->
+        <button id="filterBtn" type="button" aria-expanded="false" aria-controls="filterPanel" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 text-sm font-bold text-slate-800 shadow-sm transition-all hover:border-[#237833] hover:text-[#237833] hover:bg-emerald-50/40 focus:outline-none focus:ring-2 focus:ring-[#237833]/30">
+          <svg class="h-4 w-4 text-[#237833]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+          </svg>
+          <span id="filterBtnText">Filters</span>
+          <span id="filterBadge" class="hidden rounded-full bg-[#237833] px-2 py-0.5 text-xs font-bold text-white">1</span>
+          <svg id="filterChevron" class="h-4 w-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <!-- Download PDF Catalogue Button -->
+        <a href="/MAAS-Catalogue.pdf" download="MAAS-Catalogue.pdf" target="_blank" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-[#237833] px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-[#1a5f27] hover:shadow-lg">
+          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v11m0 0l-3.5-3.5m3.5 3.5l3.5-3.5"/></svg>
+          <span>Download PDF Catalogue</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sub-bar: Active Filter Chip & Results Counter -->
+    <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <p id="count" class="font-medium text-slate-700" aria-live="polite"></p>
+        <div id="activeTagContainer" class="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-900 border border-emerald-300">
+          <span id="activeTagName"></span>
+          <button id="clearTagBtn" type="button" class="ml-1 text-emerald-700 hover:text-emerald-950 font-black" aria-label="Clear filter">&times;</button>
+        </div>
+      </div>
+      <button id="quickClearBtn" type="button" class="hidden font-bold text-[#237833] hover:underline">Clear Filter</button>
+    </div>
+
+    <!-- Collapsible Filter Panel (opens when clicking Filters button) -->
+    <div id="filterPanel" class="hidden mt-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-2xl ring-1 ring-black/5 max-h-[70vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+        <div class="flex items-center gap-2">
+          <h3 id="panelHeading" class="text-base font-bold text-slate-900">Categories</h3>
+          <span id="catCountBadge" class="text-xs text-slate-700 font-medium"></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="resetAllBtn" type="button" class="text-xs font-bold text-[#237833] hover:underline">All Categories</button>
+          <button id="closePanelBtn" type="button" class="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900" aria-label="Close filters">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <!-- Category Grid -->
+      <div id="pills" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5" role="group" aria-label="Filter by category"></div>
+    </div>
+  </div>
+
+  <div id="grid" class="mt-6 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"></div>
+</section>
+
+<dialog id="dlg" class="w-[min(92vw,720px)] max-h-[90vh] overflow-y-auto rounded-xl p-0 text-slate-900 shadow-2xl backdrop:bg-emerald-950/70">
+  <div class="grid md:grid-cols-2">
+    <div id="dImg" class="relative grid aspect-square place-items-center bg-emerald-50 text-6xl"></div>
+    <div class="flex flex-col p-6">
+      <div class="flex items-start justify-between gap-3">
+        <span id="dCat" class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-900"></span>
+        <button id="dClose" class="rounded-lg px-2 py-1 text-xl font-bold hover:bg-slate-100" aria-label="Close">&times;</button>
+      </div>
+      <h2 id="dTitle" class="mt-3 text-2xl font-semibold leading-snug"></h2>
+      <dl class="mt-4 space-y-2 text-sm">
+        <div class="flex justify-between border-b border-slate-100 pb-2"><dt class="text-slate-700">Brand</dt><dd id="dBrand" class="font-semibold"></dd></div>
+        <div class="flex justify-between border-b border-slate-100 pb-2"><dt class="text-slate-700">Pack size</dt><dd id="dPack" class="font-semibold"></dd></div>
+        <div class="flex justify-between"><dt class="text-slate-700">Pricing</dt><dd class="font-semibold">On request</dd></div>
+      </dl>
+      <div class="mt-auto grid gap-2 pt-6">
+        <a id="dQuote" class="rounded-full bg-emerald-700 px-4 py-3 text-center font-bold text-white hover:bg-emerald-800">Request quote</a>
+        <a id="dWa" target="_blank" rel="noopener" class="rounded-lg border border-emerald-700 px-4 py-3 text-center font-bold text-emerald-900 hover:bg-emerald-50">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script id="data" type="application/json"><%- JSON.stringify(products).replace(/</g, '\\u003c') %></script>
+<script>
+const P = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s);
+const grid = $('#grid'), q = $('#q'), pills = $('#pills'), dlg = $('#dlg');
+const filterBtn = $('#filterBtn'), filterPanel = $('#filterPanel'), filterChevron = $('#filterChevron');
+const filterBadge = $('#filterBadge'), filterBtnText = $('#filterBtnText');
+const activeTagContainer = $('#activeTagContainer'), activeTagName = $('#activeTagName');
+const clearTagBtn = $('#clearTagBtn'), quickClearBtn = $('#quickClearBtn');
+const closePanelBtn = $('#closePanelBtn'), resetAllBtn = $('#resetAllBtn');
+
+const WA = '<%= site.whatsappRaw %>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tr = s => (window.maasI18n ? window.maasI18n.t(s) : s);
+const cats = [...new Set(P.map(p => p.category))];
+const thumb = {};
+P.forEach(p => { if (p.image && !thumb[p.category]) thumb[p.category] = p.image; });
+let cat = 'All';
+const pic = (p, cls) => p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.remove()" class="relative h-full w-full bg-white object-contain p-3 ${cls || ''}">` : '';
+const quoteUrl = p => '/contact?product=' + encodeURIComponent(`${p.title} (${p.pack})`);
+
+function toggleFilterPanel(open) {
+  const shouldOpen = open !== undefined ? open : filterPanel.classList.contains('hidden');
+  if (shouldOpen) {
+    filterPanel.classList.remove('hidden');
+    filterBtn.setAttribute('aria-expanded', 'true');
+    filterChevron.classList.add('rotate-180');
+  } else {
+    filterPanel.classList.add('hidden');
+    filterBtn.setAttribute('aria-expanded', 'false');
+    filterChevron.classList.remove('rotate-180');
+  }
+}
+
+filterBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  toggleFilterPanel();
+});
+
+closePanelBtn.addEventListener('click', () => toggleFilterPanel(false));
+
+// Close panel on outside click
+document.addEventListener('click', e => {
+  if (!filterPanel.classList.contains('hidden') && !filterPanel.contains(e.target) && !filterBtn.contains(e.target)) {
+    toggleFilterPanel(false);
+  }
+});
+
+// Close panel on Escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !filterPanel.classList.contains('hidden')) {
+    toggleFilterPanel(false);
+  }
+});
+
+function setCategory(newCat) {
+  cat = newCat;
+  paintPills();
+  render();
+  updateFilterBarState();
+}
+
+function updateFilterBarState() {
+  const isFiltered = cat !== 'All';
+  const isAr = window.maasI18n && window.maasI18n.getLang() === 'ar';
+  
+  if (isFiltered) {
+    filterBadge.classList.remove('hidden');
+    filterBadge.textContent = '1';
+    filterBtn.classList.add('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-900');
+    
+    activeTagContainer.classList.remove('hidden');
+    activeTagContainer.classList.add('inline-flex');
+    activeTagName.textContent = tr(cat);
+    
+    quickClearBtn.classList.remove('hidden');
+    quickClearBtn.textContent = isAr ? 'إلغاء التصفية' : 'Clear Filter';
+  } else {
+    filterBadge.classList.add('hidden');
+    filterBtn.classList.remove('border-emerald-700', 'bg-emerald-50/70', 'text-emerald-900');
+    
+    activeTagContainer.classList.add('hidden');
+    activeTagContainer.classList.remove('inline-flex');
+    activeTagName.textContent = '';
+    
+    quickClearBtn.classList.add('hidden');
+  }
+  
+  filterBtnText.textContent = isAr ? 'تصفية الفئات' : 'Filters';
+  $('#panelHeading').textContent = isAr ? 'أقسام المنتجات' : 'Categories';
+  resetAllBtn.textContent = isAr ? 'جميع الأقسام' : 'All Categories';
+}
+
+clearTagBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  setCategory('All');
+});
+
+quickClearBtn.addEventListener('click', () => setCategory('All'));
+resetAllBtn.addEventListener('click', () => {
+  setCategory('All');
+  toggleFilterPanel(false);
+});
+
+function paintPills() {
+  const on = 'bg-emerald-800 text-white border-emerald-800 shadow-md ring-2 ring-emerald-800/30';
+  const off = 'bg-white text-slate-900 border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/30';
+  const badge = $('#catCountBadge');
+  if (badge) badge.textContent = `(${cats.length})`;
+  
+  pills.innerHTML = ['All', ...cats].map(c => {
+    const n = c === 'All' ? P.length : P.filter(p => p.category === c).length;
+    const label = tr(c);
+    const isSelected = c === cat;
+    return `
+      <button data-c="${esc(c)}" aria-pressed="${isSelected}" class="flex items-center gap-2 rounded-xl border p-2 text-left text-xs sm:text-sm font-semibold transition-all ${isSelected ? on : off}">
+        ${thumb[c] ? `<img src="${esc(thumb[c])}" alt="" loading="lazy" class="h-7 w-7 sm:h-8 sm:w-8 shrink-0 rounded-lg bg-white object-contain ring-1 ring-slate-200">` : '<span class="h-7 w-7 rounded-lg bg-emerald-100 flex items-center justify-center text-xs text-emerald-800 font-bold shrink-0">#</span>'}
+        <span class="flex-1 truncate">${esc(label)}</span>
+        <span class="rounded-full px-1.5 py-0.5 text-[10px] font-bold ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'}">${n}</span>
+      </button>`;
+  }).join('');
+}
+
+function render() {
+  const t = q.value.trim().toLowerCase();
+  const isAr = window.maasI18n && window.maasI18n.getLang() === 'ar';
+  const list = P.filter(p => (cat === 'All' || p.category === cat) && (!t || `${p.title} ${p.brand} ${p.category} ${p.pack}`.toLowerCase().includes(t)));
+  $('#count').textContent = isAr ? `عرض ${list.length} من أصل ${P.length} منتجاً` : `Showing ${list.length} of ${P.length} products`;
+  const packLabel = isAr ? 'العبوة: ' : 'Pack: ';
+  const reqQuote = isAr ? 'طلب تسعيرة' : 'Request quote';
+  grid.innerHTML = list.length ? list.map(p => `
+    <article class="flex flex-col rounded-xl border border-slate-100 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg">
+      <button data-id="${p.id}" class="text-left" aria-label="View details for ${esc(p.title)}">
+        <div class="relative aspect-square overflow-hidden rounded-t-2xl bg-emerald-50"><span class="absolute inset-0 grid place-items-center text-4xl" aria-hidden="true">&#128722;</span>${pic(p)}</div>
+        <div class="p-4">
+          <span class="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-900">${esc(tr(p.category))}</span>
+          <h3 class="mt-2 font-bold leading-snug text-slate-900">${esc(p.title)}</h3>
+          <p class="mt-1 text-sm text-slate-700">${packLabel}${esc(p.pack)}</p>
+        </div>
+      </button>
+      <div class="mt-auto px-4 pb-4"><a href="${quoteUrl(p)}" class="block rounded-full bg-emerald-700 px-3 py-2 text-center text-sm font-bold text-white hover:bg-emerald-800 transition-colors">${reqQuote}</a></div>
+    </article>`).join('') : `<p class="col-span-full py-16 text-center text-slate-800">${isAr ? 'لا توجد منتجات تطابق بحثك. جرّب كلمة أخرى أو اختر الكل.' : 'No products match your search. Try another word or choose All.'}</p>`;
+}
+
+function openModal(p) {
+  const isAr = window.maasI18n && window.maasI18n.getLang() === 'ar';
+  $('#dImg').innerHTML = '<span aria-hidden="true">&#128722;</span>' + pic(p, 'absolute inset-0');
+  $('#dCat').textContent = tr(p.category);
+  $('#dTitle').textContent = p.title;
+  $('#dBrand').textContent = p.brand;
+  $('#dPack').textContent = p.pack;
+  $('#dQuote').textContent = isAr ? 'طلب تسعيرة' : 'Request quote';
+  $('#dWa').textContent = isAr ? 'استفسر عبر واتساب' : 'Ask on WhatsApp';
+  $('#dQuote').href = quoteUrl(p);
+  $('#dWa').href = `https://wa.me/${WA}?text=` + encodeURIComponent(isAr ? `مرحباً ماس للتجارة، أود الاستفسار عن سعر وتوفر: ${p.title} (${p.pack}).` : `Hello MAAS, I would like a quote for ${p.title} (${p.pack}).`);
+  dlg.showModal();
+}
+
+pills.addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]');
+  if (b) {
+    setCategory(b.dataset.c);
+    toggleFilterPanel(false);
+  }
+});
+
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (b) openModal(P.find(p => p.id == b.dataset.id));
+});
+
+q.addEventListener('input', render);
+$('#dClose').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+window.addEventListener('maasLangChanged', () => {
+  paintPills();
+  render();
+  updateFilterBarState();
+});
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('q')) {
+  q.value = urlParams.get('q');
+}
+paintPills();
+render();
+updateFilterBarState();
+</script>
+
+<%- include('partials/footer') %>

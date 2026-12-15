@@ -1,0 +1,509 @@
+<%
+const nav = [['/', 'Home'], ['/about', 'About'], ['/products', 'Products'], ['/services', 'Services'], ['/contact', 'Contact']];
+%><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> | MAAS Wholesale Qatar</title>
+<meta name="description" content="<%= locals.desc || 'Food service, wholesale and distribution across Qatar.' %>">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#064e3b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.tailwindcss.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  (function() {
+    try {
+      var l = localStorage.getItem('maas_lang') || (document.cookie.match(/(?:^|; )maas_lang=([^;]*)/) || [])[1];
+      if (l === 'ar') {
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+      }
+    } catch(e) {}
+  })();
+</script>
+<script src="/i18n.js" defer></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'Cairo', 'Inter', 'system-ui', 'sans-serif'] } } } };</script>
+<style>
+:focus-visible{outline:3px solid #16A34A;outline-offset:2px}
+h1,h2,h3{letter-spacing:-.015em}
+.rings{background-image:repeating-radial-gradient(circle at 100% 0,transparent 0 54px,rgba(255,255,255,.06) 54px 56px)}
+.rings-soft{background-image:repeating-radial-gradient(circle at 100% 0,transparent 0 54px,rgba(6,78,59,.07) 54px 56px)}
+.bar::after{content:"";display:block;width:64px;height:4px;margin-top:14px;border-radius:2px;background:#16A34A}
+
+/* Arabic & RTL Styling */
+html[lang="ar"], html[dir="rtl"], html[dir="rtl"] body {
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+}
+[dir="rtl"] .bar::after {
+  margin-right: 0;
+  margin-left: auto;
+}
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Custom Cursor */
+@media (pointer: fine) {
+  #cursor-dot {
+    pointer-events: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background-color: #84cc16;
+    box-shadow: 0 0 10px rgba(132, 204, 22, 0.9);
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease, transform 0.1s ease-out;
+    will-change: left, top;
+  }
+  #cursor-ring {
+    pointer-events: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(132, 204, 22, 0.75);
+    background: rgba(132, 204, 22, 0.08);
+    box-shadow: 0 0 12px rgba(132, 204, 22, 0.25);
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    will-change: left, top;
+  }
+  #cursor-ring.hovering {
+    width: 54px; height: 54px;
+    border-color: rgba(132, 204, 22, 1);
+    background: rgba(132, 204, 22, 0.22);
+    box-shadow: 0 0 20px rgba(132, 204, 22, 0.45);
+  }
+  #cursor-ring.clicking {
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+}
+@media (pointer: coarse) {
+  #cursor-dot, #cursor-ring { display: none !important; }
+}
+
+/* Scroll Reveal Animations */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth Button Shimmer */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 40%; height: 200%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.28), transparent);
+  transform: rotate(30deg);
+  transition: all 0.7s ease;
+  pointer-events: none;
+}
+.btn-shimmer:hover::after {
+  left: 120%;
+}
+
+/* Floating animation for hero elements */
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: subtleFloat 4s ease-in-out infinite;
+}
+.animate-float-delay {
+  animation: subtleFloat 4.5s ease-in-out 1.5s infinite;
+}
+
+/* Truck & Loader Animations */
+.animate-truck {
+  animation: truckSuspension 0.45s ease-in-out infinite alternate;
+}
+@keyframes truckSuspension {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2.5px); }
+}
+
+.animate-road {
+  animation: roadTravel 0.45s linear infinite;
+}
+@keyframes roadTravel {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -40; }
+}
+
+.animate-exhaust {
+  animation: exhaustPuff 0.6s ease-out infinite;
+}
+.animate-exhaust-delay {
+  animation: exhaustPuff 0.6s ease-out 0.25s infinite;
+}
+@keyframes exhaustPuff {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0.8; }
+  100% { transform: translate(-24px, -12px) scale(2.2); opacity: 0; }
+}
+
+.animate-headlight {
+  animation: headlightFlicker 1.5s ease-in-out infinite alternate;
+}
+@keyframes headlightFlicker {
+  0% { opacity: 0.35; }
+  100% { opacity: 0.65; }
+}
+
+
+/* Warp Page Navigation Transition */
+#warpBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, #84cc16, #fef08a, #10b981);
+  box-shadow: 0 0 12px rgba(132, 204, 22, 0.9), 0 0 24px rgba(16, 185, 129, 0.6);
+  z-index: 9999999;
+  pointer-events: none;
+  opacity: 0;
+  transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+}
+@keyframes pageWarpIn {
+  0% {
+    opacity: 0.3;
+    transform: translateY(6px) scale(0.996);
+    filter: blur(1.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+main {
+  animation: pageWarpIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.skip-intro #siteLoader {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="bg-white font-sans text-slate-900 antialiased">
+<div id="warpBar"></div>
+<div id="cursor-dot" style="opacity: 0;"></div>
+<div id="cursor-ring" style="opacity: 0;"></div>
+
+<% if (typeof active !== 'undefined' && active === '/') { %>
+<script>
+  if (sessionStorage.getItem('maas_intro_seen')) {
+    document.documentElement.classList.add('skip-intro');
+  }
+</script>
+<!-- Website Intro Loading Animation: MAAS Wholesale Delivery Truck & Food Logistics (Plays Once on First Visit Only) -->
+<div id="siteLoader" class="fixed inset-0 z-[999999] flex flex-col items-center justify-center bg-[#022c22] text-white transition-all duration-500 select-none">
+  <!-- Radial Glow Background -->
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,78,59,0.85)_0%,#022c22_100%)] pointer-events-none"></div>
+  <div class="rings absolute inset-0 opacity-20 pointer-events-none"></div>
+
+  <div class="relative z-10 flex flex-col items-center max-w-sm sm:max-w-md w-full px-6 text-center">
+    
+    <!-- The MAAS Delivery Truck Animated Scene -->
+    <div id="loaderTruckContainer" class="relative w-72 sm:w-80 h-32 flex items-center justify-center transition-all duration-500">
+      
+      <!-- Headlight Beam (Conical light projection) -->
+      <div class="absolute right-0 top-10 w-28 h-16 pointer-events-none opacity-40 animate-headlight"
+           style="background: radial-gradient(ellipse at left, rgba(163,230,53,0.6) 0%, transparent 75%); clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);"></div>
+
+      <!-- Truck SVG -->
+      <svg class="animate-truck w-full h-auto drop-shadow-2xl" viewBox="0 0 340 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Exhaust puff particles -->
+        <circle cx="28" cy="98" r="4" fill="#a7f3d0" class="animate-exhaust opacity-70" />
+        <circle cx="18" cy="94" r="6" fill="#6ee7b7" class="animate-exhaust-delay opacity-50" />
+
+        <!-- Truck Chassis / Underbody -->
+        <rect x="42" y="96" width="250" height="8" rx="3" fill="#0f172a" />
+        <rect x="65" y="92" width="22" height="12" fill="#334155" />
+        
+        <!-- Trailer Body (Insulated Wholesale Refrigerated Cargo) -->
+        <rect x="44" y="24" width="186" height="74" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+        
+        <!-- Trailer Top Refrigerator Unit (Reefer) -->
+        <rect x="210" y="16" width="22" height="24" rx="4" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="221" cy="24" r="3" fill="#84cc16" class="animate-pulse" />
+        
+        <!-- Trailer Emerald Accent Wave -->
+        <path d="M44 76 Q130 92 230 68 L230 96 L44 96 Z" fill="#064e3b" />
+        <path d="M44 72 Q130 88 230 64 L230 70 Q130 94 44 78 Z" fill="#84cc16" />
+
+        <!-- MAAS Logo Mark on Trailer -->
+        <g transform="translate(68, 38)">
+          <!-- Lime Cart Slashes -->
+          <rect x="0" y="4" width="3.5" height="16" rx="1.75" fill="#84cc16" transform="skewX(-16)" />
+          <rect x="6.5" y="2" width="3.5" height="18" rx="1.75" fill="#84cc16" transform="skewX(-16)" />
+          <rect x="13" y="0" width="3.5" height="20" rx="1.75" fill="#84cc16" transform="skewX(-16)" />
+          <circle cx="4" cy="24" r="2.5" fill="#84cc16" />
+          <circle cx="15" cy="24" r="2.5" fill="#84cc16" />
+          <!-- MAAS Text -->
+          <text x="26" y="14" fill="#064e3b" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="14" letter-spacing="1">MAAS</text>
+          <text x="26" y="23" fill="#047857" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="7" letter-spacing="0.5">WHOLESALE</text>
+        </g>
+
+        <!-- Temperature Badge on Trailer -->
+        <g transform="translate(182, 32)">
+          <rect width="40" height="14" rx="4" fill="#064e3b" />
+          <text x="20" y="10" fill="#a7f3d0" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="6.5" text-anchor="middle">❄️ -18°C COLD</text>
+        </g>
+
+        <!-- Cabin (Cab) -->
+        <path d="M232 40 L268 40 Q282 40 288 54 L298 78 Q300 84 300 90 L300 102 L232 102 Z" fill="#065f46" stroke="#047857" stroke-width="2" />
+        
+        <!-- Windshield / Window -->
+        <path d="M265 46 L240 46 L240 70 L286 70 Q282 58 274 50 Z" fill="#bae6fd" opacity="0.85" />
+        <path d="M262 48 L272 56 L267 56 L258 48 Z" fill="#ffffff" opacity="0.6" />
+
+        <!-- Driver Side Mirror -->
+        <rect x="264" y="60" width="4" height="12" rx="2" fill="#0f172a" />
+
+        <!-- Chrome Grill & Bumper -->
+        <rect x="294" y="80" width="8" height="22" rx="2" fill="#94a3b8" />
+        <line x1="295" y1="84" x2="301" y2="84" stroke="#475569" stroke-width="1.5" />
+        <line x1="295" y1="88" x2="301" y2="88" stroke="#475569" stroke-width="1.5" />
+        <line x1="295" y1="92" x2="301" y2="92" stroke="#475569" stroke-width="1.5" />
+
+        <!-- Headlight (Glowing Lime / Warm White) -->
+        <path d="M298 76 Q302 76 302 82 L298 82 Z" fill="#fef08a" />
+
+        <!-- Wheel Wells / Arches -->
+        <path d="M68 104 A15 15 0 0 1 98 104" fill="#022c22" />
+        <path d="M106 104 A15 15 0 0 1 136 104" fill="#022c22" />
+        <path d="M252 104 A15 15 0 0 1 282 104" fill="#022c22" />
+
+        <!-- Wheels (Spoked with native SVG animateTransform) -->
+        <!-- Rear Tandem Wheel 1 -->
+        <g transform="translate(83, 104)">
+          <!-- Static Outer Rubber Tire in Well -->
+          <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" />
+          <!-- Rotating Hub & Spokes -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.55s" repeatCount="indefinite" />
+            <circle cx="0" cy="0" r="8.5" fill="#334155" stroke="#475569" stroke-width="1" />
+            <line x1="-7" y1="0" x2="7" y2="0" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
+            <line x1="0" y1="-7" x2="0" y2="7" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke="#84cc16" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="-5" y1="5" x2="5" y2="-5" stroke="#84cc16" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="3" fill="#84cc16" stroke="#064e3b" stroke-width="0.8" />
+          </g>
+        </g>
+
+        <!-- Rear Tandem Wheel 2 -->
+        <g transform="translate(121, 104)">
+          <!-- Static Outer Rubber Tire in Well -->
+          <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" />
+          <!-- Rotating Hub & Spokes -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.55s" repeatCount="indefinite" />
+            <circle cx="0" cy="0" r="8.5" fill="#334155" stroke="#475569" stroke-width="1" />
+            <line x1="-7" y1="0" x2="7" y2="0" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
+            <line x1="0" y1="-7" x2="0" y2="7" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke="#84cc16" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="-5" y1="5" x2="5" y2="-5" stroke="#84cc16" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="3" fill="#84cc16" stroke="#064e3b" stroke-width="0.8" />
+          </g>
+        </g>
+
+        <!-- Front Steering Wheel -->
+        <g transform="translate(267, 104)">
+          <!-- Static Outer Rubber Tire in Well -->
+          <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" />
+          <!-- Rotating Hub & Spokes -->
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.55s" repeatCount="indefinite" />
+            <circle cx="0" cy="0" r="8.5" fill="#334155" stroke="#475569" stroke-width="1" />
+            <line x1="-7" y1="0" x2="7" y2="0" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
+            <line x1="0" y1="-7" x2="0" y2="7" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" />
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke="#84cc16" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="-5" y1="5" x2="5" y2="-5" stroke="#84cc16" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="0" cy="0" r="3" fill="#84cc16" stroke="#064e3b" stroke-width="0.8" />
+          </g>
+        </g>
+
+        <!-- Road Surface Line -->
+        <line x1="10" y1="120" x2="330" y2="120" stroke="#047857" stroke-width="2" />
+        <!-- Moving Road Dashes -->
+        <line x1="10" y1="126" x2="330" y2="126" stroke="#84cc16" stroke-width="3.5" stroke-dasharray="24 16" class="animate-road" />
+      </svg>
+    </div>
+
+    <!-- Brand Typography & Subtitle -->
+    <div class="mt-6 space-y-1">
+      <div class="flex items-center justify-center gap-2">
+        <span class="inline-block h-2 w-2 rounded-full bg-lime-400 animate-ping"></span>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-wider text-white">MAAS WHOLESALE</h2>
+      </div>
+      <p id="loaderStatusText" class="text-xs sm:text-sm font-medium text-emerald-300 transition-opacity duration-300">
+        Dispatching Wholesale Fleet & Food Supplies...
+      </p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="mt-5 w-56 sm:w-64 h-1.5 overflow-hidden rounded-full bg-emerald-950 border border-emerald-800/80 shadow-inner">
+      <div id="loaderProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-lime-400 to-emerald-300 transition-all duration-300 rounded-full" style="width: 25%;"></div>
+    </div>
+
+    <!-- Quick Skip Action -->
+    <button type="button" id="skipLoaderBtn" class="mt-4 text-[11px] text-emerald-400/70 hover:text-white uppercase tracking-widest font-semibold transition-colors focus:outline-none">
+      Click to enter &rarr;
+    </button>
+
+  </div>
+</div>
+<% } %>
+
+<!-- Top Notification Bar -->
+<div class="bg-emerald-950 text-xs text-emerald-50 border-b border-emerald-900/60">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2">
+    <span class="text-[11px] sm:text-xs text-emerald-200">Open <%= site.hours %></span>
+    <span class="flex items-center gap-4 sm:gap-6 text-[11px] sm:text-xs">
+      <a href="tel:+<%= site.telRaw %>" class="hover:underline font-medium">Tel +974 <%= site.tel %></a>
+      <span class="hidden sm:inline text-emerald-300/80">Doha, Qatar</span>
+    </span>
+  </div>
+</div>
+
+<!-- Sticky Main Navigation Header -->
+<header id="mainHeader" class="sticky top-0 z-40 bg-emerald-900 text-white shadow-lg transition-all duration-300">
+  <div class="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-3 sm:px-4">
+    <a href="/" class="flex items-center py-1 transition-opacity hover:opacity-90" aria-label="MAAS Wholesale home">
+      <img src="/images/logo-white.svg" alt="MAAS Wholesale" class="h-10 sm:h-12 md:h-13 w-auto max-w-[230px] sm:max-w-[270px] object-contain transition-transform duration-300 group-hover:scale-105">
+    </a>
+    <nav class="hidden items-center gap-4 lg:gap-6 md:flex" aria-label="Main">
+      <% nav.forEach(([href, label]) => { const on = active === href; %>
+      <a href="<%= href %>" <%- on ? 'aria-current="page"' : '' %> class="border-b-2 py-2 text-[15px] font-medium transition-colors <%= on ? 'border-emerald-400 text-white' : 'border-transparent text-emerald-50 hover:border-emerald-400 hover:text-white' %>"><%= label %></a>
+      <% }) %>
+
+      <!-- Download Catalogue Link (Desktop) -->
+      <a href="/MAAS-Catalogue.pdf" download="MAAS-Catalogue.pdf" target="_blank" class="inline-flex items-center gap-1.5 border-b-2 border-transparent py-2 text-[15px] font-medium text-emerald-100 transition-colors hover:border-lime-400 hover:text-white" title="Download PDF Catalogue">
+        <svg class="h-4 w-4 text-lime-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v11m0 0l-3.5-3.5m3.5 3.5l3.5-3.5"/></svg>
+        <span>Catalogue</span>
+      </a>
+
+      <!-- Language Toggle Button (Desktop) -->
+      <button type="button" id="langToggleBtn" onclick="window.maasI18n && window.maasI18n.toggleLang()" class="flex items-center gap-1.5 rounded-xl border border-emerald-600/80 bg-emerald-800/80 px-3 py-2 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:bg-emerald-700 hover:border-emerald-400 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-lime-400" aria-label="Change language">
+        <svg class="h-4 w-4 text-lime-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke-width="2"/>
+        </svg>
+        <span class="langToggleText font-bold text-lime-200">العربية</span>
+      </button>
+
+      <a href="/contact" class="btn-shimmer rounded-xl bg-emerald-500 px-6 py-2.5 text-sm font-bold text-emerald-950 transition-all duration-300 hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/25 active:scale-95">Request a quote</a>
+    </nav>
+    <div class="flex items-center gap-2 md:hidden">
+      <!-- Language Toggle Button (Mobile Header) -->
+      <button type="button" id="mobileHeaderLangBtn" onclick="window.maasI18n && window.maasI18n.toggleLang()" class="flex items-center gap-1.5 h-10 px-3 rounded-xl border border-emerald-700/80 bg-emerald-800/80 text-xs font-bold text-white hover:bg-emerald-700 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-lime-400" aria-label="Change language">
+        <svg class="h-3.5 w-3.5 text-lime-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+        </svg>
+        <span class="langToggleText font-bold text-lime-200">العربية</span>
+      </button>
+
+      <button id="menuBtn" class="flex items-center justify-center h-10 w-10 rounded-xl border border-emerald-700/80 bg-emerald-800/80 p-2 text-white hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-lime-400 transition-all" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Full-Screen Mobile Drawer (Independent of Header so it never gets clipped or displaced on scroll) -->
+<div id="mobileNav" class="fixed inset-0 z-[99999] hidden flex-col bg-emerald-950 text-white transition-opacity duration-300" aria-label="Mobile Navigation" role="dialog" aria-modal="true">
+  <!-- Radial pattern overlay -->
+  <div class="rings absolute inset-0 -z-10 bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 pointer-events-none"></div>
+
+  <!-- Drawer Header with Logo & Close Button -->
+  <div class="flex h-16 sm:h-20 shrink-0 items-center justify-between border-b border-emerald-800/80 px-4 sm:px-6 bg-emerald-950/90 backdrop-blur-md">
+    <a href="/" class="flex items-center" aria-label="MAAS Wholesale home">
+      <img src="/images/logo-white.svg" alt="MAAS Wholesale" class="h-9 sm:h-11 w-auto max-w-[200px] object-contain">
+    </a>
+    <button id="closeMobileNav" class="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-700/80 bg-emerald-900/90 text-white hover:bg-emerald-800 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-lime-400" aria-label="Close navigation menu">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Drawer Body (Scrollable Links & Actions) -->
+  <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+    <!-- Language Switcher in Mobile Drawer -->
+    <div class="border-b border-emerald-800/60 pb-4 pt-1">
+      <button type="button" onclick="window.maasI18n && window.maasI18n.toggleLang()" class="flex w-full items-center justify-between rounded-xl border border-emerald-700/80 bg-emerald-900/80 px-4 py-3 text-sm font-bold text-white transition-all hover:bg-emerald-800 active:scale-95">
+        <span class="flex items-center gap-2.5">
+          <svg class="h-5 w-5 text-lime-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+          </svg>
+          <span class="langCurrentDesc font-semibold">Language / اللغة</span>
+        </span>
+        <span class="rounded-lg bg-emerald-800 px-3 py-1 text-xs font-bold text-lime-300 border border-emerald-600/60 langToggleText">العربية</span>
+      </button>
+    </div>
+
+    <nav class="space-y-1" aria-label="Mobile Navigation Links">
+      <% nav.forEach(([href, label]) => { const on = active === href; %>
+      <a href="<%= href %>" <%- on ? 'aria-current="page"' : '' %> class="flex items-center justify-between border-b border-emerald-800/60 py-4 text-xl font-bold transition-colors <%= on ? 'text-lime-400' : 'text-white hover:text-emerald-300' %>">
+        <span><%= label %></span>
+        <svg class="h-5 w-5 rtl-flip <%= on ? 'text-lime-400' : 'text-emerald-500' %>" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <% }) %>
+    </nav>
+
+    <!-- CTAs -->
+    <div class="space-y-3 pt-2">
+      <a href="/contact" class="btn-shimmer block w-full rounded-xl bg-lime-400 px-6 py-3.5 text-center font-extrabold text-emerald-950 shadow-lg active:scale-95 transition-all">
+        Request a quote
+      </a>
+      <a href="/MAAS-Catalogue.pdf" download="MAAS-Catalogue.pdf" target="_blank" class="flex items-center justify-center gap-2 w-full rounded-xl border border-emerald-700 bg-emerald-900/60 px-6 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-emerald-800">
+        <svg class="h-4 w-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v11m0 0l-3.5-3.5m3.5 3.5l3.5-3.5"/></svg>
+        <span>Download PDF Catalogue</span>
+      </a>
+    </div>
+
+    <!-- Quick Contact in Mobile Drawer -->
+    <div class="rounded-2xl border border-emerald-800/70 bg-emerald-900/40 p-4 text-xs space-y-2.5 text-emerald-200">
+      <p class="font-bold uppercase tracking-wider text-lime-400">Direct Contact & Support</p>
+      <p class="flex items-center justify-between border-b border-emerald-800/40 pb-2">
+        <span>Customer Orders:</span>
+        <a href="tel:+<%= site.ordersRaw %>" class="font-bold text-white hover:underline"><%= site.orders %></a>
+      </p>
+      <p class="flex items-center justify-between border-b border-emerald-800/40 pb-2">
+        <span>Direct WhatsApp:</span>
+        <a href="<%= site.socials.whatsapp %>" target="_blank" rel="noopener noreferrer" class="font-bold text-[#25D366] hover:underline">+974 <%= site.whatsapp %></a>
+      </p>
+      <p class="flex items-center justify-between">
+        <span>Email Inquiries:</span>
+        <a href="mailto:<%= site.email %>" class="font-medium text-white hover:underline"><%= site.email %></a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<main>
